@@ -207,7 +207,6 @@ That's the power of building AI systems that know when to ask for help. Build th
 
 If you are getting started with AI Agents, or you simply want to elevate your skills to a new level here is a list of resources to help you go in the right direction:
 
-- **How to create a RAG Agent**: [https://inspector.dev/how-to-create-a-rag-agent-with-neuron-adk-for-php/](/blog/how-to-create-a-rag-agent-with-neuron-adk-for-php/)
 - Introducing Toolkits: [Composable AI Agent Capabilities In PHP](/blog/introducing-toolkits-composable-ai-agent-capabilities-in-php/)
 - **Newsletter**: [https://neuron-ai.dev](https://neuron-ai.dev/)
 - **E-Book (Start With AI Agents In PHP)**: [https://www.amazon.com/dp/B0F1YX8KJB](https://www.amazon.com/dp/B0F1YX8KJB)

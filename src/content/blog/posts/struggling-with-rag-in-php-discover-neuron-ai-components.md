@@ -42,10 +42,6 @@ When I first started working with Neuron AI, I was amazed by how this actually w
 
 The process works by converting both your question and all your documents into these mathematical vectors. The system then calculates which document vectors are closest to your question vector in this multi-dimensional space. It’s like having a librarian who understands the meaning and context of your request, not just the literal words you used.
 
-You can go deeper into this technology in the article below.
-
-[Vector Store & AI Agents - Beyond The Traditional Data Storage](/blog/vector-store-ai-agents-beyond-the-traditional-data-storage/)
-
 ## The Challenge of real RAG Implementations
 
 The conceptual understanding of RAG is one thing, actually building a working system is another challenge entirely. This is where the complexity really emerges, and it’s why Neuron is such a valuable tool for PHP developers entering this space.

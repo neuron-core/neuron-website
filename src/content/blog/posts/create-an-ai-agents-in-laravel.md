@@ -35,7 +35,3 @@ If you are getting started with AI Agents, or you simply want to elevate your sk
 - **E-Book (Start With AI Agents In PHP)**: [https://www.amazon.com/dp/B0F1YX8KJB](https://www.amazon.com/dp/B0F1YX8KJB)
 - **NeuronAI – Agent Development Kit for PHP**: [https://github.com/inspector-apm/neuron-ai](https://github.com/inspector-apm/neuron-ai)
 - **Newsletter**: [https://neuron-ai.dev](https://neuron-ai.dev)
-
-Are you curoius about RAG (Retrieval Augmented Generation)? Jump into the dedicated tutorial:
-
-[How to Create a RAG Agent with Neuron AI PHP  framework](/blog/how-to-create-a-rag-agent-with-neuron-adk-for-php/)

@@ -133,9 +133,7 @@ Do you want to implement a new [Vector Store](https://docs.neuron-ai.dev/compone
 
 Neuron has a built-in component to connect with MCP servers to instantly give Agents tools to perform actions on external services like Stripe, Discord, Slack, and many more.
 
-MCP is a relatively new protocol, but it’s already getting a lot of popularity because it makes it so easy to connect external APIs in a way that makes sense for LLMs. You can learn more about MCP and PHP Agents on our extensive article:
-
-[AI Agents in PHP with MCP (Model Context Protocol)](/blog/ai-agents-in-php-with-mcp-model-context-protocol/)
+MCP is a relatively new protocol, but it’s already getting a lot of popularity because it makes it so easy to connect external APIs in a way that makes sense for LLMs.
 
 ## Monitoring & Debugging
 

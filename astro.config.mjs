@@ -23,6 +23,21 @@ const postLastmod = Object.fromEntries(
   }),
 );
 
+// Blog posts that were removed, redirected to the blog index
+const removedPosts = [
+  'php-agent-framework',
+  'high-perfomance-tokenizer-in-php',
+  'multi-agent-systems-in-php-a-practical-deep-research-implementation',
+  'building-multi-agent-systems-in-laravel-a-practical-demo',
+  'mysql-ai-toolkit-bringing-intelligence-to-your-database-layer-in-php',
+  'how-to-create-a-rag-agent-with-neuron-adk-for-php',
+  'vector-store-ai-agents-beyond-the-traditional-data-storage',
+  'langchain-alternative-for-php-developers',
+  'php-ai-agent-summarizing-youtube-videos',
+  'system-prompt-for-ai-agents-in-php',
+  'ai-agents-in-php-with-mcp-model-context-protocol',
+];
+
 // Open every link in blog posts in a new tab
 function rehypeLinksInNewTab() {
   /** @param {any} node */
@@ -39,6 +54,7 @@ function rehypeLinksInNewTab() {
 // https://astro.build/config
 export default defineConfig({
   site: 'https://www.neuron-ai.dev',
+  redirects: Object.fromEntries(removedPosts.map((slug) => [`/blog/${slug}`, '/blog/'])),
   markdown: {
     // Blog code snippets are highlighted with highlight.js at build time
     syntaxHighlight: false,

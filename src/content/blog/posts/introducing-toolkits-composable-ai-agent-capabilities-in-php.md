@@ -79,10 +79,6 @@ class MyAgent extens Agent
 
 This approach maintains consistency with individual tool usage while providing the organizational benefits of grouped functionalities.
 
-If you want to learn from a practical implementation read the article below about creating a Data Analyst Agent with the `MySQLToolkit`:
-
-[Create A Data Analyst Agent In PHP - NeuronAI MySQL Toolkit](/blog/mysql-ai-toolkit-bringing-intelligence-to-your-database-layer-in-php/)
-
 ## Exclude Tools
 
 One of the most powerful aspects of Neuron's toolkit system is the selective exclusion capability. During development of complex agents, I've frequently encountered scenarios where a toolkit provides mostly the right functionality but includes tools that could lead to undesired behavior in specific contexts. The `exclude()` method addresses this challenge elegantly, allowing developers to exclude a subset of tools from the toolkit. This becomes particularly useful when working with specialized agents that require limited capabilities, so you can reduce the probability of an agent to make mistakes, and why not reduce tokens consumption.

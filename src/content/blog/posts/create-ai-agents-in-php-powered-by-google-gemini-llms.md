@@ -107,9 +107,7 @@ class YouTubeAgent extends Agent
 }
 ```
 
-The SystemPrompt class is designed to take your base instructions and build a consistent prompt for the underlying model reducing the effort for prompt engineering. You car learn more about system instructions in the following article:
-
-[System Prompt for AI Agents In PHP](/blog/system-prompt-for-ai-agents-in-php/)
+The SystemPrompt class is designed to take your base instructions and build a consistent prompt for the underlying model reducing the effort for prompt engineering.
 
 ## Talk to the PHP Agent
 

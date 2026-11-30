@@ -60,10 +60,6 @@ Without commercial backing, even technically impressive projects inevitably with
 
 The Neuron and Inspector ecosystem stands apart precisely because it systematically addresses these three historical failures. By maintaining a solid architecture, Neuron can be adopted by any PHP project regardless of underlying environment. Built on modern PHP patterns that fully embrace the language’s latest capabilities encouraging encapsulation and maintainability, it delivers a developer experience that probably exceeds Python alternatives. And perhaps most importantly, it’s backed by an established business with skin in the game — a proven company with enterprise customers, support infrastructure, and a financial incentive to ensure its long-term success.
 
-If you want to see an example of the Agent syntax on Neuron, you can check out this example project:
-
-[Building Multi-Agent Systems in Laravel - A Practical Demo](/blog/building-multi-agent-systems-in-laravel-a-practical-demo/)
-
 ## From Inspector to Neuron: A Personal Journey
 
 Six months ago, I never imagined I’d find myself at the forefront of this revolution. As the creator of [Inspector](https://inspector.dev/), an established observability tool in the PHP ecosystem, I had a front-row seat to the challenges developers faced when attempting to implement AI in production PHP environments.
