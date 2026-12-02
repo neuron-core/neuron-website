@@ -28,6 +28,8 @@ const pageLinks = [
   { text: 'Testimonials', href: '/testimonials', page: 'testimonials' as const },
   { text: 'Blog', href: '/blog', page: 'blog' as const },
 ];
+
+const solutionLinks = [{ text: 'IQ-Stream', href: 'https://iq-stream.dev' }];
 ---
 
 <header>
@@ -50,6 +52,28 @@ const pageLinks = [
             </a>
           ))
         }
+
+        <div class="dropdown">
+          <button type="button" class="dropdownTrigger" aria-haspopup="true">
+            <Typography styling="paragraphM" tag="span">Solutions</Typography>
+            <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div class="dropdownMenu">
+            <div class="dropdownPanel">
+              {
+                solutionLinks.map((item) => (
+                  <a href={item.href} target="_blank" rel="noopener noreferrer">
+                    <Typography styling="paragraphM" tag="span">
+                      {item.text}
+                    </Typography>
+                  </a>
+                ))
+              }
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="links">
@@ -154,6 +178,74 @@ const pageLinks = [
 
       &.active {
         color: var(--text-primary);
+      }
+    }
+  }
+
+  .dropdown {
+    position: relative;
+
+    &:hover,
+    &:focus-within {
+      .dropdownTrigger {
+        color: var(--text-primary);
+      }
+
+      .chevron {
+        transform: rotate(180deg);
+      }
+
+      .dropdownMenu {
+        visibility: visible;
+        opacity: 1;
+      }
+    }
+  }
+
+  .dropdownTrigger {
+    display: flex;
+    gap: var(--s-4);
+    align-items: center;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--text-subtle);
+    font: inherit;
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+
+  .chevron {
+    transition: transform 0.2s ease;
+  }
+
+  .dropdownMenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    padding-top: var(--s-12);
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 0.2s ease,
+      visibility 0.2s ease;
+  }
+
+  .dropdownPanel {
+    display: flex;
+    flex-direction: column;
+    padding: var(--s-8);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--r-8);
+    background: var(--bg-weak);
+
+    a {
+      padding: var(--s-8) var(--s-12);
+      border-radius: var(--r-6);
+      white-space: nowrap;
+
+      &:hover {
+        background: var(--bg-soft);
       }
     }
   }
