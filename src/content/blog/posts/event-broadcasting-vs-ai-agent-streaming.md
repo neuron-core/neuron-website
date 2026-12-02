@@ -6,11 +6,13 @@ author: "Valerio Barbera"
 featured_image: "../images/event-broadcasting-vs-ai-agent-streaming/featured.png"
 ---
 
-Almost every PHP developer who builds a first AI agent ends up connecting it to Pusher, Laravel Reverb, or Mercure to show the answer in the browser. I did the same when I designed streaming channels in Neuron AI. It's the natural choice: these tools are mature, you probably already use one of them for notifications, and they work perfectly in development. The problems show up later, when real users arrive, and they tend to show up all together: the cloud bill, the CPU graph, answers that freeze in the browser, and chats that lose their stream as soon as the user switches page.
+Almost every developer who builds AI agents ends up connecting it to Pusher, Laravel Reverb, or Mercure to show the answer in the browser. I did the same when I designed streaming channels in Neuron AI. It's the natural choice: these tools are mature, you probably already use one of them for notifications, and they work perfectly in development. The problems show up later, when real users arrive, and they tend to show up all together: the cloud bill, the CPU graph, answers that freeze in the browser, and chats that lose their stream as soon as the user switches page.
 
-The reason is simple once you see it. Broadcasting events and streaming the response of an AI agent look like the same job, pushing data from the server to the browser in real time, but the traffic they produce has opposite shapes. A broadcasting service sends small, occasional events from one publisher to many subscribers. An agent sends a dense, continuous flow of tokens to a single subscriber, sometimes for minutes. Infrastructure designed and priced for the first shape makes you pay twice for the second one, struggles with its throughput, and can't resume a stream after a disconnection without storing every single event.
+## Why we bilt IQ-Stream
 
-In this article I'll go through why this happens, what it means for your costs, and how a server built specifically for agent streams solves it, with the code to try it in Neuron AI at the end. Everything starts from the architecture, so let's begin there.
+The reason is simple once you see it. Broadcasting events and streaming the response of an AI agent look like the same job, pushing data from the server to the browser in real time, but the traffic they produce has opposite shapes. A broadcasting service sends small, occasional events from one publisher to many subscribers. An agent sends a dense, continuous flow of tokens to a single subscriber, sometimes for minutes. Infrastructure designed and priced for the event broadcasting struggles with its throughput, and can't resume a stream after a disconnection without storing every single event.
+
+In this article I'll go through why this happens, what it means for your costs, and how our solution built specifically for agent streams solves it, with the code to try it in Neuron AI at the end. Everything starts from the architecture, so let's begin there.
 
 ## Why AI agents don't run in your controller
 
