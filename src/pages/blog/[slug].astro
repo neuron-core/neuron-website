@@ -4,6 +4,7 @@ import { getCollection, render } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
 import BlogLayout from '~components/layouts/BlogLayout.astro';
 import Typography from '~components/ui/Typography.astro';
+import BlogSubscribe from '~components/sections/blog/BlogSubscribe.astro';
 import 'highlight.js/styles/github-dark.css';
 
 export const getStaticPaths = (async () => {
@@ -67,6 +68,8 @@ const ogImage = await getImage({
   <article class="prose">
     <Content />
   </article>
+
+  <BlogSubscribe class="articleSubscribe" />
 </BlogLayout>
 
 <style lang="scss">
@@ -94,6 +97,10 @@ const ogImage = await getImage({
     width: 100%;
     height: auto;
     border: 1px solid var(--border-soft);
+  }
+
+  .prose + :global(.articleSubscribe) {
+    margin-top: var(--s-46);
   }
 
   .prose {
