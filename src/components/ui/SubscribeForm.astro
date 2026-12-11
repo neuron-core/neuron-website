@@ -1,0 +1,224 @@
+---
+import Typography from '~components/ui/Typography.astro';
+import Button from '~components/ui/Button.astro';
+import checkIcon from '~assets/icons/check.svg';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+
+// Brevo form of the Inspector SRL account
+const action =
+  'https://4ae37787.sibforms.com/serve/MUIFAEfxtMSnAXhbGok2NrcWSDW-ykwe13ssUJV2zVNH8ZhZ1Weh0sdd-V64OrMoMX3Wg248_spqzR68fvCzMpf74KGzvQVVbusbRolrrqlsFBcx4t9R-snyLUMG4FT6qnTOGN-DVmEKf4_Kddc5_eGtOvPmsLJManY8z4Rfo5ikPEBSHe780VB2l28GwuwA8tXVQ2D8H3YLpcue';
+---
+
+<div class:list={['subscribeForm', className]}>
+  <form class="form" action={action} method="POST" data-subscribe-form>
+    <input
+      class="input"
+      type="text"
+      name="FIRST_NAME"
+      maxlength="200"
+      placeholder="First name"
+      aria-label="First name"
+      autocomplete="given-name"
+      required
+    />
+    <input
+      class="input"
+      type="email"
+      name="EMAIL"
+      placeholder="Email"
+      aria-label="Email"
+      autocomplete="email"
+      required
+    />
+
+    <label class="consent">
+      <input class="checkbox" type="checkbox" name="OPT_IN" value="1" required />
+      <span class="checkboxBox">
+        <img src={checkIcon.src} alt="" class="checkmark" />
+      </span>
+      <Typography tag="span" styling="paragraphS" color="weak">
+        I agree to receive new articles from the Neuron AI blog by email.
+      </Typography>
+    </label>
+
+    <!-- Brevo's spam trap: bots fill it in, people never see it -->
+    <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" hidden />
+    <input type="hidden" name="locale" value="it" />
+
+    <Button type="submit" text="Subscribe" size="medium" />
+  </form>
+
+  <p class="message" role="status" hidden></p>
+</div>
+
+<script>
+  // Brevo's embed script drives a single #sib-form per page, and a blog
+  // article has two of these forms, so each one is posted to Brevo here the
+  // way that script does it.
+  const forms = document.querySelectorAll<HTMLFormElement>('[data-subscribe-form]');
+
+  forms.forEach((form) => {
+    const message = form.nextElementSibling as HTMLElement;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+
+    const showMessage = (text: string, isError: boolean) => {
+      message.textContent = text;
+      message.classList.toggle('isError', isError);
+      message.hidden = false;
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      button.disabled = true;
+      message.hidden = true;
+
+      try {
+        const response = await fetch(`${form.action}?isAjax=1`, {
+          method: 'POST',
+          body: new FormData(form),
+        });
+        const result: { success?: boolean; redirect?: string } = await response.json();
+
+        if (!result.success) {
+          throw new Error('Brevo rejected the subscription');
+        }
+
+        if (result.redirect) {
+          window.location.href = result.redirect;
+          return;
+        }
+
+        form.hidden = true;
+        showMessage(
+          'Almost there! Check your inbox and click the link in our email to confirm your subscription.',
+          false,
+        );
+      } catch {
+        showMessage("We couldn't process your subscription. Please try again.", true);
+      } finally {
+        button.disabled = false;
+      }
+    });
+  });
+</script>
+
+<style lang="scss">
+  .subscribeForm {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-12);
+  }
+
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-12);
+
+    &[hidden] {
+      display: none;
+    }
+
+    :global(button) {
+      cursor: pointer;
+      align-self: flex-start;
+    }
+
+    :global(button:disabled) {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  .input {
+    width: 100%;
+    height: var(--s-46);
+    padding: var(--s-10) var(--s-16);
+    border: 1px solid var(--border-subtle);
+
+    font-family: GeistPixel, sans-serif;
+    font-size: 1.4rem;
+    color: var(--text-primary);
+
+    background-color: var(--bg-soft);
+
+    &::placeholder {
+      color: var(--text-subtle);
+    }
+
+    &:focus {
+      border-color: var(--text-subtle);
+      outline: none;
+    }
+  }
+
+  .consent {
+    cursor: pointer;
+
+    position: relative;
+
+    display: flex;
+    gap: var(--s-12);
+    align-items: flex-start;
+  }
+
+  .checkbox {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    overflow: hidden;
+
+    width: 1px;
+    height: 1px;
+
+    clip-path: inset(50%);
+  }
+
+  .checkboxBox {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--s-24);
+    height: var(--s-24);
+    border: 1px solid var(--border-subtle);
+
+    background-color: var(--bg-soft);
+  }
+
+  .checkmark {
+    width: var(--s-20);
+    height: var(--s-20);
+    opacity: 0;
+  }
+
+  .checkbox:focus-visible + .checkboxBox {
+    border-color: var(--text-subtle);
+  }
+
+  .checkbox:checked + .checkboxBox {
+    border-color: var(--border-soft);
+    background-color: var(--bg-agents-base);
+  }
+
+  .checkbox:checked + .checkboxBox .checkmark {
+    opacity: 1;
+  }
+
+  .message {
+    margin: 0;
+    font-size: 1.4rem;
+    color: var(--text-agents);
+
+    &.isError {
+      color: var(--text-monitoring);
+    }
+  }
+</style>
