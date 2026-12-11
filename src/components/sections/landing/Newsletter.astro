@@ -1,6 +1,6 @@
 ---
 import Typography from '~components/ui/Typography.astro';
-import checkIcon from '~assets/icons/check.svg';
+import SubscribeForm from '~components/ui/SubscribeForm.astro';
 ---
 
 <div class="section">
@@ -24,40 +24,8 @@ import checkIcon from '~assets/icons/check.svg';
       </div>
 
       <div class="rightSide" id="newsletterForm">
-        <iframe width="600" height="400" src="https://4ae37787.sibforms.com/serve/MUIFAEfxtMSnAXhbGok2NrcWSDW-ykwe13ssUJV2zVNH8ZhZ1Weh0sdd-V64OrMoMX3Wg248_spqzR68fvCzMpf74KGzvQVVbusbRolrrqlsFBcx4t9R-snyLUMG4FT6qnTOGN-DVmEKf4_Kddc5_eGtOvPmsLJManY8z4Rfo5ikPEBSHe780VB2l28GwuwA8tXVQ2D8H3YLpcue" frameborder="0" scrolling="auto" allowfullscreen style="display: block;margin: 0 auto;max-width: 100%;"></iframe>
+        <SubscribeForm />
       </div>
-
-      <!--<form class="rightSide" id="newsletterForm" novalidate>
-        <div class="fields">
-          <input
-            type="text"
-            name="name"
-            class="input"
-            placeholder="Your name"
-            required
-          />
-          <input
-            type="text"
-            name="email"
-            class="input"
-            placeholder="your@email.com"
-            required
-          />
-
-          <label class="consent">
-            <input type="checkbox" name="consent" class="checkbox" required />
-            <span class="checkboxBox">
-              <img src={checkIcon.src} alt="" class="checkmark" />
-            </span>
-            <Typography tag="span" styling="paragraphS" color="weak">
-              Registering I accept to receive the occasionally newsletter from
-              the Nueron AI team.
-            </Typography>
-          </label>
-        </div>
-
-        <button type="submit" class="submitButton">SUBSCRIBE</button>
-      </form>-->
     </div>
   </div>
 
@@ -68,50 +36,6 @@ import checkIcon from '~assets/icons/check.svg';
     <div class="stripe stripeMonitoring"></div>
   </div>
 </div>
-
-<script>
-  const subscribeToNewsletter = async (data: {
-    name: string;
-    email: string;
-    consent: boolean;
-  }) => {
-    // TODO: implement HTTP call
-    console.log('subscribeToNewsletter', data);
-  };
-
-  const form = document.getElementById(
-    'newsletterForm',
-  ) as HTMLFormElement | null;
-
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-  form?.addEventListener('submit', (event) => {
-    event.preventDefault();
-
-    const formData = new FormData(form);
-    const name = String(formData.get('name') ?? '').trim();
-    const email = String(formData.get('email') ?? '').trim();
-    const consent = formData.get('consent') === 'on';
-    const emailInput = form.querySelector<HTMLInputElement>(
-      'input[name="email"]',
-    );
-
-    emailInput?.setCustomValidity('');
-
-    if (!name || !consent) {
-      form.reportValidity();
-      return;
-    }
-
-    if (!emailRegex.test(email)) {
-      emailInput?.setCustomValidity('Please enter a valid email address');
-      form.reportValidity();
-      return;
-    }
-
-    subscribeToNewsletter({ name, email, consent });
-  });
-</script>
 
 <style lang="scss">
   @use '~styles/mixins/media' as *;
@@ -203,103 +127,5 @@ import checkIcon from '~assets/icons/check.svg';
     display: flex;
     flex-direction: column;
     gap: var(--s-24);
-  }
-
-  .fields {
-    display: flex;
-    flex-direction: column;
-    gap: var(--s-12);
-  }
-
-  .input {
-    width: 100%;
-    height: 4.6rem;
-    padding: var(--s-10) var(--s-16);
-    border: 1px solid var(--border-subtle);
-
-    font-family: GeistPixel, sans-serif;
-    font-size: 1.4rem;
-    color: var(--text-primary);
-
-    background-color: var(--bg-soft);
-
-    &::placeholder {
-      color: var(--text-subtle);
-    }
-
-    &:focus {
-      border-color: var(--border-subtle);
-      outline: none;
-    }
-  }
-
-  .consent {
-    cursor: pointer;
-    display: flex;
-    gap: var(--s-12);
-    align-items: flex-start;
-  }
-
-  .checkbox {
-    position: absolute;
-
-    overflow: hidden;
-
-    width: 1px;
-    height: 1px;
-
-    clip-path: inset(50%);
-  }
-
-  .checkboxBox {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-
-    width: 2.4rem;
-    height: 2.4rem;
-    border: 1px solid var(--border-subtle);
-
-    background-color: var(--bg-soft);
-  }
-
-  .checkmark {
-    width: 2rem;
-    height: 2rem;
-    opacity: 0;
-  }
-
-  .checkbox:checked + .checkboxBox {
-    border-color: var(--border-soft);
-    background-color: var(--bg-agents-base);
-  }
-
-  .checkbox:checked + .checkboxBox .checkmark {
-    opacity: 1;
-  }
-
-  .submitButton {
-    cursor: pointer;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    height: 4.6rem;
-    padding: 0 var(--s-16);
-    border: transparent;
-
-    font-family: GeistPixel, sans-serif;
-    font-size: 1.4rem;
-    color: var(--text-strong);
-    text-transform: uppercase;
-
-    background-color: var(--bg-white);
-
-    &:disabled {
-      cursor: not-allowed;
-      opacity: 0.5;
-    }
   }
 </style>
