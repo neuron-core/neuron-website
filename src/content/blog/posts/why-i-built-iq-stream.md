@@ -269,7 +269,7 @@ No. IQ-Stream works with any backend language that can make an HTTP request, inc
 
 ### Are there client libraries for IQ-Stream?
 
-Yes. In PHP, [Neuron AI](https://github.com/neuron-core/neuron-ai) integrates with IQ-Stream. For Python and JavaScript there are official client libraries on GitHub: [iq-stream-python](https://github.com/neuron-core/iq-stream-python) and [iq-stream-js](https://github.com/neuron-core/iq-stream-js). For any other language, the HTTP interface is small enough to call directly with the HTTP client you already use.
+Yes. In PHP, [Neuron AI](https://github.com/neuron-core/neuron-ai) integrates with IQ-Stream. For Python and JavaScript there are official client libraries on GitHub: [iq-stream-python](https://github.com/iq-stream/iq-stream-python) and [iq-stream-js](https://github.com/iq-stream/iq-stream-js). For any other language, the HTTP interface is small enough to call directly with the HTTP client you already use.
 
 ### What happens if the user's connection drops during an answer?
 
