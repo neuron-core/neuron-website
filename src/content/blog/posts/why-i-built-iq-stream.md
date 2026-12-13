@@ -170,7 +170,7 @@ For Neuron users there's one more point. Since IQ-Stream doesn't interpret your 
 If you use Neuron, you don't have to write the publishing code yourself. Neuron AI has a built-in `IQStreamChannel`, a streaming channel like the Pusher one I showed you earlier, that forwards the agent's events to IQ-Stream. It relies on the official PHP client, so install that first:
 
 ```bash
-composer require neuron-core/iq-stream-php
+composer require iq-stream/iq-stream-php
 ```
 
 The client reads the server address and your app's credentials from the `IQ_STREAM_URL`, `IQ_STREAM_APP_KEY`, and `IQ_STREAM_APP_SECRET` environment variables. In the request that starts the chat, you create a ticket for a new stream, start the agent in a background job with the stream's id, and return the ticket to the browser:

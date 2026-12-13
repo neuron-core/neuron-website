@@ -186,7 +186,7 @@ There's one difference from the agent class we saw at the beginning. There, the 
 Install the IQ-Stream PHP client next to Neuron AI:
 
 ```bash
-composer require neuron-core/iq-stream-php
+composer require iq-stream/iq-stream-php
 ```
 
 Register the client as a service. It reads the `IQ_STREAM_*` variables we saw earlier from your `.env` file, so controllers and handlers share one instance:
