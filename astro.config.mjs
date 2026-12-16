@@ -54,7 +54,12 @@ function rehypeLinksInNewTab() {
 // https://astro.build/config
 export default defineConfig({
   site: 'https://www.neuron-ai.dev',
-  redirects: Object.fromEntries(removedPosts.map((slug) => [`/blog/${slug}`, '/blog/'])),
+  redirects: {
+    ...Object.fromEntries(removedPosts.map((slug) => [`/blog/${slug}`, '/blog/'])),
+    // Retired pages: the code is kept in src/pages/_*.astro (the "_" prefix keeps them out of the build)
+    '/partners': '/',
+    '/become-a-partner': '/',
+  },
   markdown: {
     // Blog code snippets are highlighted with highlight.js at build time
     syntaxHighlight: false,
@@ -67,7 +72,6 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !/\/(partners|become-a-partner)\/$/.test(page),
       serialize(item) {
         const slug = item.url.match(/\/blog\/([^/]+)\/$/)?.[1];
         if (slug && postLastmod[slug]) {
